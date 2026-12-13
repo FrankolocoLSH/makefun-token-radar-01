@@ -3,12 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar — pre-token protocols ranked by implied value</title>
+<title>Token Radar — pre-token launch board</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<a class="skip" href="#board">Skip to the board</a>
-<main id="board" tabindex="-1" aria-busy="true"></main>
+<header>
+  <h1>Token Radar</h1>
+  <p id="meta">Ranked pre-token protocols by implied launch value.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<section class="controls">
+  <input id="q" type="search" placeholder="Search name, slug, category, chain">
+  <select id="filter">
+    <option value="all">All rows</option>
+    <option value="pre">Pre-token only</option>
+    <option value="watch">Watchlist only</option>
+    <option value="live">Token live</option>
+  </select>
+  <select id="sort">
+    <option value="rank">Sort: rank</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="growth">Sort: 7d growth</option>
+    <option value="age">Sort: age</option>
+  </select>
+</section>
+<main>
+  <table>
+    <thead><tr>
+      <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+      <th>Age</th><th>Status</th><th>Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <aside id="detail"><h2>Select a protocol</h2><p>Farm plan and model rationale appear here.</p></aside>
+</main>
+<footer>
+  <p>Model radar-3: implied value from TVL scale, 7-day momentum, age with no token,
+  chain reach and category multiples. Estimates, not financial advice.</p>
+</footer>
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
